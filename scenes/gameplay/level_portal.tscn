@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/gameplay/level_portal.gd" id="1_port"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_port"]
+size = Vector2(88, 190)
+
+[node name="LevelPortal" type="Area2D"]
+collision_layer = 16
+collision_mask = 2
+script = ExtResource("1_port")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 10)
+shape = SubResource("RectangleShape2D_port")
+
+[node name="HintLabel" type="Label" parent="."]
+offset_left = -120.0
+offset_top = -148.0
+offset_right = 120.0
+offset_bottom = -120.0
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(1, 0.97, 0.84, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.08, 0.14, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 16
+text = "Portal"

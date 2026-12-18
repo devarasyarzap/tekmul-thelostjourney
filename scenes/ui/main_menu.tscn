@@ -1,0 +1,189 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/main_menu.gd" id="1_mm"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/Hutan 8_ malam bulan (pixel).png" id="2_bg"]
+[ext_resource type="Texture2D" path="res://assets/characters/cewe.png" id="3_cewe"]
+[ext_resource type="Texture2D" path="res://assets/characters/cowo.png" id="4_cowo"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+bg_color = Color(0.06, 0.08, 0.14, 0.88)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.45, 0.75, 0.92, 0.9)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+content_margin_left = 28.0
+content_margin_top = 24.0
+content_margin_right = 28.0
+content_margin_bottom = 24.0
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_mm")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Tint" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.04, 0.05, 0.1, 0.45)
+
+[node name="CenterBox" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="CenterBox"]
+custom_minimum_size = Vector2(640, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="VBox" type="VBoxContainer" parent="CenterBox/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Title" type="Label" parent="CenterBox/Panel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.72, 1)
+theme_override_colors/font_outline_color = Color(0.04, 0.05, 0.12, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 44
+text = "THE LOST JOURNEY"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="CenterBox/Panel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.88, 1, 1)
+theme_override_font_sizes/font_size = 18
+text = "Terjebak di Hutan Misterius — Temukan Pintu Putih untuk Terbangun"
+horizontal_alignment = 1
+
+[node name="CharPrompt" type="Label" parent="CenterBox/Panel/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Pilih Karakter:"
+horizontal_alignment = 1
+
+[node name="CharRow" type="HBoxContainer" parent="CenterBox/Panel/VBox"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 24
+
+[node name="CeweCard" type="Button" parent="CenterBox/Panel/VBox/CharRow"]
+custom_minimum_size = Vector2(180, 150)
+layout_mode = 2
+text = "Lira (Cewe)"
+icon = ExtResource("3_cewe")
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+
+[node name="CowoCard" type="Button" parent="CenterBox/Panel/VBox/CharRow"]
+custom_minimum_size = Vector2(180, 150)
+layout_mode = 2
+text = "Raka (Cowo)"
+icon = ExtResource("4_cowo")
+icon_alignment = 1
+vertical_icon_alignment = 0
+expand_icon = true
+
+[node name="CharInfo" type="Label" parent="CenterBox/Panel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.55, 1, 0.72, 1)
+theme_override_font_sizes/font_size = 15
+text = "Karakter Terpilih: Lira"
+horizontal_alignment = 1
+
+[node name="StartButton" type="Button" parent="CenterBox/Panel/VBox"]
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "MULAI PETUALANGAN"
+
+[node name="BtnRow" type="HBoxContainer" parent="CenterBox/Panel/VBox"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 16
+
+[node name="GuideButton" type="Button" parent="CenterBox/Panel/VBox/BtnRow"]
+custom_minimum_size = Vector2(200, 42)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Cara Bermain"
+
+[node name="QuitButton" type="Button" parent="CenterBox/Panel/VBox/BtnRow"]
+custom_minimum_size = Vector2(200, 42)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Keluar"
+
+[node name="GuideOverlay" type="CenterContainer" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dim" type="ColorRect" parent="GuideOverlay"]
+custom_minimum_size = Vector2(1280, 720)
+layout_mode = 2
+color = Color(0, 0, 0, 0.65)
+
+[node name="Panel" type="PanelContainer" parent="GuideOverlay"]
+custom_minimum_size = Vector2(580, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="VBox" type="VBoxContainer" parent="GuideOverlay/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Header" type="Label" parent="GuideOverlay/Panel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.72, 1)
+theme_override_font_sizes/font_size = 24
+text = "Panduan Bermain"
+horizontal_alignment = 1
+
+[node name="Body" type="Label" parent="GuideOverlay/Panel/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "• A / D atau Panah Kiri / Kanan : Berjalan & Berlari
+• Spasi / W / Panah Atas : Melompati batu, semak duri, & batang kayu
+• S / Panah Bawah : Menunduk melewati monyet bergelantungan & burung
+• Ambil Ramuan, Buah Ajaib, & Kristal Hati untuk menambah nyawa
+• Jawab teka-teki di Gerbang Gua untuk membuka pintu gua
+• Capai Pintu Putih Cahaya di ujung perjalanan untuk bangun!"
+autowrap_mode = 3
+
+[node name="CloseGuideBtn" type="Button" parent="GuideOverlay/Panel/VBox"]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+text = "Mengerti"

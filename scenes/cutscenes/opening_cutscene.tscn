@@ -1,0 +1,135 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/cutscenes/opening_cutscene.gd" id="1_open"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/Hutan 6_ pinus berkabut (pixel).png" id="2_bg"]
+[ext_resource type="Texture2D" path="res://assets/characters/cewe.png" id="3_char"]
+[ext_resource type="Texture2D" path="res://assets/characters/monster.png" id="4_mon"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dlg"]
+bg_color = Color(0.05, 0.07, 0.13, 0.92)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.45, 0.78, 0.95, 0.95)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[node name="OpeningCutscene" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_open")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = -16.0
+offset_top = -12.0
+offset_right = 1296.0
+offset_bottom = 732.0
+texture = ExtResource("2_bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Actors" type="Node2D" parent="."]
+
+[node name="PlayerSprite" type="Sprite2D" parent="Actors"]
+position = Vector2(460, 520)
+scale = Vector2(0.18, 0.18)
+texture = ExtResource("3_char")
+
+[node name="MonsterSprite" type="Sprite2D" parent="Actors"]
+position = Vector2(1420, 440)
+scale = Vector2(0.36, 0.36)
+texture = ExtResource("4_mon")
+
+[node name="AlertLabel" type="Label" parent="Actors"]
+visible = false
+offset_right = 40.0
+offset_bottom = 50.0
+theme_override_colors/font_color = Color(1, 0.25, 0.25, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 42
+text = "!"
+
+[node name="EyelidTop" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 1280.0
+offset_bottom = 360.0
+color = Color(0, 0, 0, 1)
+
+[node name="EyelidBottom" type="ColorRect" parent="."]
+layout_mode = 0
+offset_top = 360.0
+offset_right = 1280.0
+offset_bottom = 720.0
+color = Color(0, 0, 0, 1)
+
+[node name="DialogPanel" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 48.0
+offset_top = -178.0
+offset_right = -48.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_dlg")
+
+[node name="Margin" type="MarginContainer" parent="DialogPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 22
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 22
+theme_override_constants/margin_bottom = 14
+
+[node name="VBox" type="VBoxContainer" parent="DialogPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Speaker" type="Label" parent="DialogPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.92, 0.58, 1)
+theme_override_font_sizes/font_size = 18
+text = "Lira"
+
+[node name="DialogText" type="Label" parent="DialogPanel/Margin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 19
+text = "..."
+autowrap_mode = 3
+
+[node name="BottomRow" type="HBoxContainer" parent="DialogPanel/Margin/VBox"]
+layout_mode = 2
+alignment = 2
+theme_override_constants/separation = 12
+
+[node name="SkipButton" type="Button" parent="DialogPanel/Margin/VBox/BottomRow"]
+custom_minimum_size = Vector2(140, 34)
+layout_mode = 2
+text = "Lewati [Esc]"
+
+[node name="NextButton" type="Button" parent="DialogPanel/Margin/VBox/BottomRow"]
+custom_minimum_size = Vector2(170, 34)
+layout_mode = 2
+text = "Lanjut [Spasi]"
+
+[node name="FadeRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0)

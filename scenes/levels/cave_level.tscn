@@ -1,0 +1,154 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/levels/cave_level.gd" id="1_cave"]
+[ext_resource type="PackedScene" uid="uid://cfqejwxak76to" path="res://scenes/player/player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="3_hud"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/obstacle.tscn" id="4_obs"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/collectible.tscn" id="5_col"]
+[ext_resource type="PackedScene" path="res://scenes/gameplay/level_portal.tscn" id="6_port"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/Gua 2_ lorong harta.png" id="7_bg"]
+[ext_resource type="Texture2D" path="res://assets/environment/cave_crystal.png" id="8_crys"]
+[ext_resource type="Texture2D" path="res://assets/environment/glowing_mushroom.png" id="9_mush"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ground"]
+size = Vector2(4200, 140)
+
+[node name="CaveLevel" type="Node2D"]
+script = ExtResource("1_cave")
+
+[node name="Backgrounds" type="Node2D" parent="."]
+
+[node name="Bg1" type="Sprite2D" parent="Backgrounds"]
+position = Vector2(640, 302)
+scale = Vector2(0.667, 0.667)
+texture = ExtResource("7_bg")
+
+[node name="Bg2" type="Sprite2D" parent="Backgrounds"]
+position = Vector2(1920, 302)
+scale = Vector2(0.667, 0.667)
+texture = ExtResource("7_bg")
+
+[node name="Bg3" type="Sprite2D" parent="Backgrounds"]
+position = Vector2(3200, 302)
+scale = Vector2(0.667, 0.667)
+texture = ExtResource("7_bg")
+
+[node name="StoneBridge" type="Node2D" parent="."]
+visible = false
+
+[node name="BridgeSurface" type="ColorRect" parent="StoneBridge"]
+offset_top = 580.0
+offset_right = 3840.0
+offset_bottom = 602.0
+color = Color(0.36, 0.42, 0.5, 1)
+
+[node name="BridgeEdge" type="ColorRect" parent="StoneBridge"]
+offset_top = 602.0
+offset_right = 3840.0
+offset_bottom = 614.0
+color = Color(0.18, 0.22, 0.3, 1)
+
+[node name="EnvironmentProps" type="Node2D" parent="."]
+
+[node name="Crys1" type="Sprite2D" parent="EnvironmentProps"]
+position = Vector2(310, 540)
+texture = ExtResource("8_crys")
+
+[node name="Crys2" type="Sprite2D" parent="EnvironmentProps"]
+position = Vector2(1480, 540)
+texture = ExtResource("8_crys")
+
+[node name="Crys3" type="Sprite2D" parent="EnvironmentProps"]
+position = Vector2(2620, 540)
+texture = ExtResource("8_crys")
+
+[node name="Mush1" type="Sprite2D" parent="EnvironmentProps"]
+position = Vector2(1100, 558)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("9_mush")
+
+[node name="Mush2" type="Sprite2D" parent="EnvironmentProps"]
+position = Vector2(3420, 558)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("9_mush")
+
+[node name="Ground" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground"]
+position = Vector2(1920, 650)
+shape = SubResource("RectangleShape2D_ground")
+
+[node name="Obstacles" type="Node2D" parent="."]
+
+[node name="Obs1" parent="Obstacles" instance=ExtResource("4_obs")]
+position = Vector2(540, 555)
+obstacle_type = "rock_double"
+
+[node name="Obs2" parent="Obstacles" instance=ExtResource("4_obs")]
+position = Vector2(900, 470)
+obstacle_type = "crow_flying"
+patrol_range = 60.0
+
+[node name="Obs3" parent="Obstacles" instance=ExtResource("4_obs")]
+position = Vector2(1280, 560)
+obstacle_type = "branch_dry"
+
+[node name="Obs4" parent="Obstacles" instance=ExtResource("4_obs")]
+position = Vector2(1660, 468)
+obstacle_type = "owl_flying"
+patrol_range = 50.0
+
+[node name="Obs5" parent="Obstacles" instance=ExtResource("4_obs")]
+position = Vector2(2040, 557)
+obstacle_type = "thorny_bush"
+
+[node name="Obs6" parent="Obstacles" instance=ExtResource("4_obs")]
+position = Vector2(2420, 470)
+obstacle_type = "crow_flying"
+patrol_range = 80.0
+
+[node name="Obs7" parent="Obstacles" instance=ExtResource("4_obs")]
+position = Vector2(2820, 555)
+obstacle_type = "rock_big"
+
+[node name="Obs8" parent="Obstacles" instance=ExtResource("4_obs")]
+position = Vector2(3200, 470)
+obstacle_type = "crow_flying"
+
+[node name="Collectibles" type="Node2D" parent="."]
+
+[node name="Col1" parent="Collectibles" instance=ExtResource("5_col")]
+position = Vector2(720, 540)
+item_type = "health_potion"
+
+[node name="Col2" parent="Collectibles" instance=ExtResource("5_col")]
+position = Vector2(1280, 435)
+item_type = "crystal_coin"
+
+[node name="Col3" parent="Collectibles" instance=ExtResource("5_col")]
+position = Vector2(1860, 540)
+item_type = "heart_orb"
+
+[node name="Col4" parent="Collectibles" instance=ExtResource("5_col")]
+position = Vector2(2420, 550)
+item_type = "crystal_coin"
+
+[node name="Col5" parent="Collectibles" instance=ExtResource("5_col")]
+position = Vector2(3010, 540)
+item_type = "magic_berry"
+
+[node name="CaveExitPortal" parent="." instance=ExtResource("6_port")]
+position = Vector2(3650, 468)
+portal_type = "cave_exit"
+label_text = "Keluar Menuju Hutan Baru"
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+position = Vector2(160, 518)
+
+[node name="HUD" parent="." instance=ExtResource("3_hud")]
+
+[node name="FadeOverlay" type="ColorRect" parent="."]
+offset_right = 3840.0
+offset_bottom = 720.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0)
