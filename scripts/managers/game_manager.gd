@@ -89,14 +89,19 @@ func add_score(points: int) -> void:
 
 func get_character_texture() -> Texture2D:
 	if chosen_character == "cowo":
-		return load("res://assets/characters/cowo.png")
-	return load("res://assets/characters/cewe.png")
+		return load("res://assets/characters/cowo berdiri.png")
+	return load("res://assets/characters/cewe berdiri.png")
 
 
-func get_character_duck_texture() -> Texture2D:
-	if chosen_character == "cowo":
-		return load("res://assets/characters/cowo_duck.png")
-	return load("res://assets/characters/cewe_duck.png")
+func get_character_poses() -> Dictionary:
+	var p := "cowo" if chosen_character == "cowo" else "cewe"
+	return {
+		"idle": load("res://assets/characters/%s berdiri.png" % p),
+		"run1": load("res://assets/characters/%s.png" % p),
+		"run2": load("res://assets/characters/%s kaki kanan.png" % p),
+		"jump": load("res://assets/characters/%s loncat.png" % p),
+		"duck": load("res://assets/characters/%s nunduk.png" % p),
+	}
 
 
 func get_character_display_name() -> String:

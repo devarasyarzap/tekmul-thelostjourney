@@ -1,16 +1,17 @@
 [gd_scene format=3 uid="uid://cfqejwxak76to"]
 
-[ext_resource type="Texture2D" uid="uid://lbommq73fl3m" path="res://assets/characters/cewe.png" id="1_4flbx"]
+[ext_resource type="Texture2D" path="res://assets/characters/cewe berdiri.png" id="1_4flbx"]
 [ext_resource type="Script" uid="uid://dk3ykkucouffv" path="res://scenes/player/player.gd" id="1_dovo2"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_onrkg"]
-radius = 26.0
+radius = 25.0
 height = 122.0
 
 [node name="Player" type="CharacterBody2D"]
-position = Vector2(140, 520)
+position = Vector2(140, 518)
 collision_layer = 2
 collision_mask = 1
+floor_snap_length = 8.0
 script = ExtResource("1_dovo2")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
@@ -22,9 +23,11 @@ scale = Vector2(0.16, 0.16)
 texture = ExtResource("1_4flbx")
 
 [node name="Camera2D" type="Camera2D" parent="."]
+process_callback = 0
+offset = Vector2(110, 0)
 limit_left = 0
 limit_top = 0
 limit_right = 3840
 limit_bottom = 720
 position_smoothing_enabled = true
-position_smoothing_speed = 7.0
+position_smoothing_speed = 9.0

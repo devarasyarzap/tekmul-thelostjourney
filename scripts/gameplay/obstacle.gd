@@ -1,93 +1,141 @@
 extends Area2D
 
 @export_enum(
-	"rock_big",
-	"rock_double",
-	"branch_leaf",
-	"branch_dry",
-	"hollow_log",
-	"thorny_bush",
-	"tree_stump",
-	"monkey_hanging",
-	"owl_flying",
-	"crow_flying"
-) var obstacle_type: String = "rock_big"
+	"batu",
+	"tumpukan_batu",
+	"batu_runcing",
+	"batu_menggelinding",
+	"akar",
+	"batang_kayu",
+	"ranting_kering",
+	"ranting_pohon",
+	"semak",
+	"monyet",
+	"ranting_gelantung",
+	"burung",
+	"gagak",
+	"kelelawar",
+	"lebah",
+	"nyamuk",
+	"stalaktit_harta",
+	"stalaktit_kolam"
+) var obstacle_type: String = "batu"
 
 @export var patrol_range: float = 0.0
-@export var move_speed: float = 100.0
+@export var move_speed: float = 110.0
 
 const CONFIGS := {
-	"rock_big": {
-		"tex": "res://assets/obstacles/The Lost Journey - Aset Latar & Rintangan.png",
-		"scale": Vector2(0.26, 0.26),
-		"box": Vector2(64, 50),
-		"hframes": 1,
-		"aerial": false,
-	},
-	"rock_double": {
-		"tex": "res://assets/obstacles/The Lost Journey - Aset Latar & Rintangan (1).png",
-		"scale": Vector2(0.26, 0.26),
-		"box": Vector2(66, 50),
-		"hframes": 1,
-		"aerial": false,
-	},
-	"branch_leaf": {
-		"tex": "res://assets/obstacles/The Lost Journey - Aset Latar & Rintangan (2).png",
-		"scale": Vector2(0.32, 0.32),
-		"box": Vector2(88, 34),
-		"hframes": 1,
-		"aerial": false,
-	},
-	"branch_dry": {
-		"tex": "res://assets/obstacles/The Lost Journey - Aset Latar & Rintangan (3).png",
-		"scale": Vector2(0.28, 0.28),
-		"box": Vector2(76, 40),
-		"hframes": 1,
-		"aerial": false,
-	},
-	"hollow_log": {
-		"tex": "res://assets/obstacles/The Lost Journey - Aset Latar & Rintangan (4).png",
-		"scale": Vector2(0.30, 0.30),
-		"box": Vector2(84, 42),
-		"hframes": 1,
-		"aerial": false,
-	},
-	"thorny_bush": {
-		"tex": "res://assets/obstacles/The Lost Journey - Aset Latar & Rintangan (5).png",
-		"scale": Vector2(0.28, 0.28),
-		"box": Vector2(74, 46),
-		"hframes": 1,
-		"aerial": false,
-	},
-	"tree_stump": {
-		"tex": "res://assets/obstacles/The Lost Journey - Aset Latar & Rintangan (6).png",
-		"scale": Vector2(0.28, 0.28),
-		"box": Vector2(62, 48),
-		"hframes": 1,
-		"aerial": false,
-	},
-	"monkey_hanging": {
-		"tex": "res://assets/obstacles/The Lost Journey - Aset Latar & Rintangan (7).png",
+	"batu": {
+		"tex": "res://assets/obstacles/batu.png",
 		"scale": Vector2(0.25, 0.25),
-		"box": Vector2(54, 108),
+		"box": Vector2(46, 50),
 		"hframes": 1,
-		"aerial": true,
 	},
-	"owl_flying": {
-		"tex": "res://assets/obstacles/The Lost Journey - Aset Latar & Rintangan (8).png",
+	"tumpukan_batu": {
+		"tex": "res://assets/obstacles/tumpukan batu.png",
+		"scale": Vector2(0.28, 0.28),
+		"box": Vector2(60, 56),
+		"hframes": 1,
+	},
+	"batu_runcing": {
+		"tex": "res://assets/obstacles/batu runcing.png",
+		"scale": Vector2(0.19, 0.19),
+		"box": Vector2(40, 72),
+		"hframes": 1,
+	},
+	"batu_menggelinding": {
+		"tex": "res://assets/obstacles/batu menggelinding.png",
+		"scale": Vector2(0.14, 0.14),
+		"box": Vector2(52, 52),
+		"hframes": 1,
+	},
+	"akar": {
+		"tex": "res://assets/obstacles/akar.png",
+		"scale": Vector2(0.27, 0.27),
+		"box": Vector2(52, 52),
+		"hframes": 1,
+	},
+	"batang_kayu": {
+		"tex": "res://assets/obstacles/batang kayu.png",
+		"scale": Vector2(0.28, 0.28),
+		"box": Vector2(80, 40),
+		"hframes": 1,
+	},
+	"ranting_kering": {
+		"tex": "res://assets/obstacles/ranting kering.png",
+		"scale": Vector2(0.28, 0.28),
+		"box": Vector2(34, 54),
+		"hframes": 1,
+	},
+	"ranting_pohon": {
+		"tex": "res://assets/obstacles/ranting pohon.png",
+		"scale": Vector2(0.28, 0.28),
+		"box": Vector2(80, 42),
+		"hframes": 1,
+	},
+	"semak": {
+		"tex": "res://assets/obstacles/semak.png",
+		"scale": Vector2(0.26, 0.26),
+		"box": Vector2(48, 52),
+		"hframes": 1,
+	},
+	"monyet": {
+		"tex": "res://assets/obstacles/monyet.png",
+		"scale": Vector2(0.23, 0.23),
+		"box": Vector2(48, 100),
+		"hframes": 1,
+	},
+	"ranting_gelantung": {
+		"tex": "res://assets/obstacles/ranting gelantung.png",
+		"scale": Vector2(0.34, 0.34),
+		"box": Vector2(146, 54),
+		"hframes": 1,
+	},
+	"burung": {
+		"tex": "res://assets/obstacles/burung.png",
 		"scale": Vector2(0.21, 0.21),
-		"box": Vector2(58, 44),
+		"box": Vector2(54, 48),
 		"hframes": 1,
-		"aerial": true,
 	},
-	"crow_flying": {
-		"tex": "res://assets/obstacles/The Lost Journey - Aset Latar & Rintangan (9).png",
-		"scale": Vector2(0.75, 0.75),
-		"box": Vector2(56, 42),
+	"gagak": {
+		"tex": "res://assets/obstacles/gagak.png",
+		"scale": Vector2(0.30, 0.30),
+		"box": Vector2(54, 52),
 		"hframes": 3,
-		"aerial": true,
+	},
+	"kelelawar": {
+		"tex": "res://assets/obstacles/kelelawar.png",
+		"scale": Vector2(0.13, 0.13),
+		"box": Vector2(70, 44),
+		"hframes": 1,
+	},
+	"lebah": {
+		"tex": "res://assets/obstacles/lebah.png",
+		"scale": Vector2(0.13, 0.13),
+		"box": Vector2(54, 52),
+		"hframes": 1,
+	},
+	"nyamuk": {
+		"tex": "res://assets/obstacles/nyamuk.png",
+		"scale": Vector2(0.15, 0.15),
+		"box": Vector2(48, 50),
+		"hframes": 1,
+	},
+	"stalaktit_harta": {
+		"tex": "res://assets/obstacles/stalaktit_harta.png",
+		"scale": Vector2(1.0, 1.0),
+		"box": Vector2(146, 54),
+		"hframes": 1,
+	},
+	"stalaktit_kolam": {
+		"tex": "res://assets/obstacles/stalaktit_kolam.png",
+		"scale": Vector2(1.0, 1.0),
+		"box": Vector2(146, 54),
+		"hframes": 1,
 	},
 }
+
+const FLYERS := ["burung", "gagak", "kelelawar", "lebah", "nyamuk"]
 
 var _origin: Vector2
 var _time: float = 0.0
@@ -104,8 +152,14 @@ func _ready() -> void:
 	body_entered.connect(_on_body_entered)
 
 
+func set_obstacle_type(new_type: String) -> void:
+	obstacle_type = new_type
+	if is_node_ready():
+		_apply_config()
+
+
 func _apply_config() -> void:
-	var cfg: Dictionary = CONFIGS.get(obstacle_type, CONFIGS["rock_big"])
+	var cfg: Dictionary = CONFIGS.get(obstacle_type, CONFIGS["batu"])
 	sprite.texture = load(cfg["tex"])
 	sprite.scale = cfg["scale"]
 	sprite.hframes = cfg["hframes"]
@@ -116,17 +170,23 @@ func _apply_config() -> void:
 	collision_shape.shape = rect
 	collision_shape.position = Vector2.ZERO
 
-	if obstacle_type == "monkey_hanging":
-		collision_shape.position = Vector2(0, 10)
+	if obstacle_type == "monyet":
+		collision_shape.position = Vector2(0, 12)
+	elif obstacle_type in ["ranting_gelantung", "stalaktit_harta", "stalaktit_kolam"]:
+		collision_shape.position = Vector2(0, 6)
+	elif obstacle_type in FLYERS:
+		collision_shape.position = Vector2(0, 6)
 
 
 func _process(delta: float) -> void:
 	_time += delta
 
-	if obstacle_type == "monkey_hanging":
+	if obstacle_type == "monyet":
 		rotation = sin(_time * 2.4) * 0.08
-	elif obstacle_type == "owl_flying" or obstacle_type == "crow_flying":
-		position.y = _origin.y + sin(_time * 3.8) * 8.0
+	elif obstacle_type == "batu_menggelinding":
+		sprite.rotation += _dir * delta * 5.2
+	elif obstacle_type in FLYERS:
+		position.y = _origin.y + sin(_time * 3.8) * 5.0
 
 	if patrol_range > 0.0:
 		position.x += _dir * move_speed * delta
@@ -136,7 +196,8 @@ func _process(delta: float) -> void:
 		elif position.x >= _origin.x + patrol_range:
 			position.x = _origin.x + patrol_range
 			_dir = -1.0
-		sprite.flip_h = _dir > 0.0
+		if obstacle_type != "batu_menggelinding":
+			sprite.flip_h = _dir < 0.0 if obstacle_type in ["gagak", "lebah", "nyamuk"] else _dir > 0.0
 
 	if sprite.hframes > 1:
 		_anim_timer += delta

@@ -78,6 +78,8 @@ func _run_step(idx: int) -> void:
 			_busy = true
 			speaker_label.text = cname
 			dialog_label.text = "Aku terbangun dari pingsan di tengah hutan berkabut... Bagaimana aku bisa sampai di sini?"
+			var poses := GameManager.get_character_poses()
+			player_sprite.texture = poses.get("idle", player_sprite.texture)
 			var tw := create_tween()
 			tw.tween_property(player_sprite, "rotation", 0.0, 0.55).set_trans(Tween.TRANS_BACK)
 			await tw.finished
@@ -97,6 +99,8 @@ func _run_step(idx: int) -> void:
 			alert_label.visible = false
 			speaker_label.text = cname
 			dialog_label.text = "Suara monster dari belakang?! Aku harus lari secepatnya!"
+			var poses := GameManager.get_character_poses()
+			player_sprite.texture = poses.get("run1", player_sprite.texture)
 			var tw := create_tween()
 			tw.tween_property(player_sprite, "position:x", 650.0, 0.65).set_trans(Tween.TRANS_QUAD)
 			await tw.finished

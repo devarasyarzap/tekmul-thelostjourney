@@ -11,12 +11,17 @@ func _ready() -> void:
 	GameManager.is_game_over = false
 	AudioManager.play_bgm("forest")
 	hud.set_area_title("Hutan 1: Hutan Pinus Berkabut")
-	player.set_camera_limits(3840)
+	player.set_camera_limits(5120)
 
 	portal.portal_reached.connect(_on_cave_gate_reached)
 	cave_quiz.quiz_completed.connect(_on_quiz_completed)
 
-	# Monster silhouette roaring briefly behind at start of Forest 1
+	var fade := $FadeOverlay as ColorRect
+	if fade:
+		fade.color = Color(0, 0, 0, 1)
+		var ftw := create_tween()
+		ftw.tween_property(fade, "color:a", 0.0, 0.45)
+
 	var monster := $IntroMonster as Sprite2D
 	if monster:
 		var tw := create_tween()

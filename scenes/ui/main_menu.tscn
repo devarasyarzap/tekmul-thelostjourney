@@ -2,8 +2,8 @@
 
 [ext_resource type="Script" path="res://scripts/ui/main_menu.gd" id="1_mm"]
 [ext_resource type="Texture2D" path="res://assets/backgrounds/Hutan 8_ malam bulan (pixel).png" id="2_bg"]
-[ext_resource type="Texture2D" path="res://assets/characters/cewe.png" id="3_cewe"]
-[ext_resource type="Texture2D" path="res://assets/characters/cowo.png" id="4_cowo"]
+[ext_resource type="Texture2D" path="res://assets/characters/cewe berdiri.png" id="3_cewe"]
+[ext_resource type="Texture2D" path="res://assets/characters/cowo berdiri.png" id="4_cowo"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
 bg_color = Color(0.06, 0.08, 0.14, 0.88)
